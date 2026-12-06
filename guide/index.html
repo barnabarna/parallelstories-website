@@ -115,7 +115,20 @@ p{margin:0;max-width:65ch}
 a{color:inherit;text-underline-offset:3px}
 a:hover{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media (max-width:560px){.book{grid-template-columns:1fr;gap:20px}.cover{max-width:180px;margin:6px 6px 0}}
+/* request form: visitors leave an email and we send both volumes */
+.ask{display:grid;gap:12px;padding:22px 22px 20px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 88%,var(--layer-a) 12%)}
+.ask h2{font-size:1.15rem}
+.ask form{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.ask label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ask input[type=email]{flex:1 1 240px;min-width:0;font:inherit;font-size:1rem;padding:11px 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:0}
+.ask input[type=email]::placeholder{color:var(--muted)}
+.ask button{cursor:pointer;margin-top:0;flex:0 0 auto}
+.ask .hp{position:absolute;left:-9999px}
+.ask .fine{font-size:.9rem;color:var(--muted)}
+.ask .err{color:var(--accent);font-size:.95rem}
+.ask .done{font-weight:600}
+.ask [hidden]{display:none}
+@media (max-width:560px){.ask{padding:18px 16px}.ask button{flex:1 1 100%}.book{grid-template-columns:1fr;gap:20px}.cover{max-width:180px;margin:6px 6px 0}}
 @media (prefers-reduced-motion: no-preference){.btn{transition:box-shadow .3s ease}}
 </style>
 <link rel="canonical" href="https://parallelstories.org/guide/">
@@ -140,33 +153,62 @@ a:hover{color:var(--accent)}
   <h1>If These Streets Could Talk: the guidebooks</h1>
   <p class="lead">If These Streets Could Talk is a site-specific augmented reality (AR) experience on the streets of the former Budapest ghetto. Building and testing it taught us a great deal, and we gathered what we learned into two companion volumes. One is about whether and why to make such an experience, the other about how to make one. Each can be read on its own. Both are free to read and share.</p>
 
+  <section class="ask" id="get" aria-labelledby="get-h">
+    <h2 id="get-h">Get both volumes by email</h2>
+    <p>Leave your email and we will send you both volumes.</p>
+    <form id="ask-form" action="https://docs.google.com/forms/d/e/1FAIpQLSd4CCYw-A91eJwpzbiBkQnT8qKPMSQHrxYzFGE8oQoLEQc9Ow/formResponse" method="post" novalidate>
+      <label for="ask-email">Your email</label>
+      <input id="ask-email" type="email" name="entry.594883673" autocomplete="email" placeholder="Your email" required>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Send me the guidebooks</button>
+    </form>
+    <p class="err" id="ask-err" role="alert" hidden></p>
+    <p class="fine" id="ask-fine">We will use your address only to send you the guidebooks.</p>
+    <p class="done" id="ask-done" role="status" hidden>Thank you. We will send both volumes to <span id="ask-addr"></span> in December.</p>
+  </section>
+
   <div class="books">
     <article class="book" aria-labelledby="v1">
-      <a class="cover" href="its-guidebook-volume-1-ethical-guide.pdf" target="_blank" rel="noopener" data-goatcounter-click="download-guidebook-volume-1" data-goatcounter-title="Guidebook Volume I PDF" tabindex="-1" aria-hidden="true"><img src="cover-volume-1.jpg" alt="" width="720" height="962" loading="lazy"></a>
+      <span class="cover"><img src="cover-volume-1.jpg" alt="" width="720" height="962" loading="lazy"></span>
       <div>
         <p class="meta">Volume I · Ethics</p>
         <h2 id="v1">Ethical Guide for Adopting AR for Holocaust Education</h2>
         <p class="by">By <b>Prof. Victoria Grace Richardson-Walden</b> and <b>Barna Szász</b></p>
         <p>The case for doing this work, and the evidence for what it does: why AR rather than VR or film, how to represent the Holocaust without trivializing it, how to co-create with survivors and the local community, and how to keep a project truthful and sustainable.</p>
-        <p class="facts">For curators, museums, funders, heritage and memory professionals, educators and scholars · 174 pages · PDF, 12.7 MB</p>
-        <a class="btn" href="its-guidebook-volume-1-ethical-guide.pdf" target="_blank" rel="noopener" data-goatcounter-click="download-guidebook-volume-1" data-goatcounter-title="Guidebook Volume I PDF">Download Volume I (PDF)</a>
+        <p class="facts">For curators, museums, funders, heritage and memory professionals, educators and scholars · 174 pages</p>
       </div>
     </article>
 
     <article class="book" aria-labelledby="v2">
-      <a class="cover" href="its-guidebook-volume-2-practical-guide.pdf" target="_blank" rel="noopener" data-goatcounter-click="download-guidebook-volume-2" data-goatcounter-title="Guidebook Volume II PDF" tabindex="-1" aria-hidden="true"><img src="cover-volume-2.jpg" alt="" width="720" height="962" loading="lazy"></a>
+      <span class="cover"><img src="cover-volume-2.jpg" alt="" width="720" height="962" loading="lazy"></span>
       <div>
         <p class="meta">Volume II · Craft</p>
         <h2 id="v2">A Practical Guide to Holocaust&#8209;themed, Site&#8209;specific AR Narrative Design</h2>
         <p class="by">By <b>Dániel Daoud</b> and <b>Barna Szász</b></p>
         <p>The hands-on craft of building the experience: how we found the story in the streets, wrote for a visitor who walks and makes choices, designed the narrator and the moments of decision, built the soundscape, and tested on the street until it worked.</p>
-        <p class="facts">For directors, scriptwriters, AR and audio storytellers, experience designers, producers and technical teams · 158 pages · PDF, 18.4 MB</p>
-        <a class="btn" href="its-guidebook-volume-2-practical-guide.pdf" target="_blank" rel="noopener" data-goatcounter-click="download-guidebook-volume-2" data-goatcounter-title="Guidebook Volume II PDF">Download Volume II (PDF)</a>
+        <p class="facts">For directors, scriptwriters, AR and audio storytellers, experience designers, producers and technical teams · 158 pages</p>
       </div>
     </article>
   </div>
 
   <p class="lead" style="margin-top:24px">Questions, or using the guidebooks in your own project? Write to <a href="mailto:hello@parallelstories.org?subject=Guidebooks">hello@parallelstories.org</a>.</p>
 </main>
+<script>
+(function(){
+  var f=document.getElementById('ask-form'),em=document.getElementById('ask-email'),err=document.getElementById('ask-err');
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.hidden=true;
+    var v=em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){err.textContent='Please check your email address.';err.hidden=false;em.focus();return;}
+    var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sending…';
+    function done(){document.getElementById('ask-addr').textContent=v;f.hidden=true;document.getElementById('ask-fine').hidden=true;document.getElementById('ask-done').hidden=false;
+      try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'guidebook-request',title:'Guidebook email request',event:true});}catch(x){}}
+    if(f.website.value){done();return;}  /* bots fill the hidden field: show thanks, send nothing */
+    fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.594883673':v})})
+      .then(done)
+      .catch(function(){btn.disabled=false;btn.textContent='Send me the guidebooks';err.innerHTML='That did not go through. Please try again, or write to <a href="mailto:hello@parallelstories.org?subject=Guidebooks">hello@parallelstories.org</a>.';err.hidden=false;});
+  });
+})();
+</script>
 </body>
 </html>
