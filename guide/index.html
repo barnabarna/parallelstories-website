@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>If These Streets Could Talk guidebooks · Parallel Stories</title>
-<meta name="description" content="Two free guidebooks from If These Streets Could Talk: Volume I, an ethical guide to AR for Holocaust education; Volume II, a practical guide to site-specific AR narrative design.">
+<title>If These Streets Could Talk: Ethical Guide and Practical Guide · Parallel Stories</title>
+<meta name="description" content="Two free volumes from If These Streets Could Talk: Volume I, an ethical guide to AR for Holocaust education; Volume II, a practical guide to site-specific AR narrative design.">
 <style>@font-face {
   font-family: 'Archivo';
   font-style: normal;
@@ -140,8 +140,8 @@ a:hover{color:var(--accent)}
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Parallel Stories">
-<meta property="og:title" content="If These Streets Could Talk guidebooks · Parallel Stories">
-<meta property="og:description" content="Two free guidebooks from If These Streets Could Talk: Volume I, an ethical guide to AR for Holocaust education; Volume II, a practical guide to site-specific AR narrative design.">
+<meta property="og:title" content="If These Streets Could Talk: Ethical Guide and Practical Guide · Parallel Stories">
+<meta property="og:description" content="Two free volumes from If These Streets Could Talk: Volume I, an ethical guide to AR for Holocaust education; Volume II, a practical guide to site-specific AR narrative design.">
 <meta property="og:url" content="https://parallelstories.org/guide/">
 <meta property="og:image" content="https://parallelstories.org/guide/cover-volume-1.jpg">
 <meta property="og:image:width" content="720">
@@ -153,7 +153,7 @@ a:hover{color:var(--accent)}
 <body>
 <main>
   <p class="label"><a href="../">← Parallel Stories</a> · <a href="../hu/" lang="hu">← Párhuzamos Történetek (magyar oldal)</a></p>
-  <h1>If These Streets Could Talk: the guidebooks</h1>
+  <h1>If These Streets Could Talk: the Ethical Guide and the Practical Guide</h1>
   <p class="lead">If These Streets Could Talk is a site-specific augmented reality (AR) experience on the streets of the former Budapest ghetto. Building and testing it taught us a great deal, and we gathered what we learned into two companion volumes. One is about whether and why to make such an experience, the other about how to make one. Each can be read on its own. Both are free to read and share.</p>
   <p class="jump"><a href="#get">Get both volumes by email ↓</a></p>
 
@@ -189,14 +189,14 @@ a:hover{color:var(--accent)}
       <label for="ask-email">Your email</label>
       <input id="ask-email" type="email" name="entry.594883673" autocomplete="email" placeholder="Your email" required>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" type="submit">Send me the guidebooks</button>
+      <button class="btn" type="submit">Send me both volumes</button>
     </form>
     <p class="err" id="ask-err" role="alert" hidden></p>
-    <p class="fine" id="ask-fine">We will use your address only to send you the guidebooks.</p>
+    <p class="fine" id="ask-fine">We will use your address only to send you the two volumes.</p>
     <p class="done" id="ask-done" role="status" hidden>Thank you. We will send both volumes to <span id="ask-addr"></span> in December.</p>
   </section>
 
-  <p class="lead" style="margin-top:24px">Questions, or using the guidebooks in your own project? Write to <a href="mailto:hello@parallelstories.org?subject=Guidebooks">hello@parallelstories.org</a>.</p>
+  <p class="lead" style="margin-top:24px">Have a question, or want to use them in your own project? Write to <a href="mailto:hello@parallelstories.org?subject=If%20These%20Streets%20Could%20Talk%20volumes">hello@parallelstories.org</a>.</p>
 </main>
 <script>
 (function(){
@@ -211,7 +211,7 @@ a:hover{color:var(--accent)}
     if(f.website.value){done();return;}  /* bots fill the hidden field: show thanks, send nothing */
     fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.594883673':v})})
       .then(done)
-      .catch(function(){btn.disabled=false;btn.textContent='Send me the guidebooks';err.innerHTML='That did not go through. Please try again, or write to <a href="mailto:hello@parallelstories.org?subject=Guidebooks">hello@parallelstories.org</a>.';err.hidden=false;});
+      .catch(function(){btn.disabled=false;btn.textContent='Send me both volumes';err.innerHTML='That did not go through. Please try again, or write to <a href="mailto:hello@parallelstories.org?subject=If%20These%20Streets%20Could%20Talk%20volumes">hello@parallelstories.org</a>.';err.hidden=false;});
   });
 })();
 </script>
