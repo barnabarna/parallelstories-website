@@ -128,8 +128,11 @@ a:hover{color:var(--accent)}
 .ask .err{color:var(--accent);font-size:.95rem}
 .ask .done{font-weight:600}
 .ask [hidden]{display:none}
+.jump{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.85rem;font-weight:500;letter-spacing:.03em}
+.jump a{text-decoration-thickness:1px}
+#get{scroll-margin-top:24px}
 @media (max-width:560px){.ask{padding:18px 16px}.ask button{flex:1 1 100%}.book{grid-template-columns:1fr;gap:20px}.cover{max-width:180px;margin:6px 6px 0}}
-@media (prefers-reduced-motion: no-preference){.btn{transition:box-shadow .3s ease}}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}.btn{transition:box-shadow .3s ease}}
 </style>
 <link rel="canonical" href="https://parallelstories.org/guide/">
 <link rel="icon" href="../favicon.ico" sizes="any">
@@ -152,20 +155,8 @@ a:hover{color:var(--accent)}
   <p class="label"><a href="../">← Parallel Stories</a> · <a href="../hu/" lang="hu">← Párhuzamos Történetek (magyar oldal)</a></p>
   <h1>If These Streets Could Talk: the guidebooks</h1>
   <p class="lead">If These Streets Could Talk is a site-specific augmented reality (AR) experience on the streets of the former Budapest ghetto. Building and testing it taught us a great deal, and we gathered what we learned into two companion volumes. One is about whether and why to make such an experience, the other about how to make one. Each can be read on its own. Both are free to read and share.</p>
+  <p class="jump"><a href="#get">Get both volumes by email ↓</a></p>
 
-  <section class="ask" id="get" aria-labelledby="get-h">
-    <h2 id="get-h">Get both volumes by email</h2>
-    <p>Leave your email and we will send you both volumes.</p>
-    <form id="ask-form" action="https://docs.google.com/forms/d/e/1FAIpQLSd4CCYw-A91eJwpzbiBkQnT8qKPMSQHrxYzFGE8oQoLEQc9Ow/formResponse" method="post" novalidate>
-      <label for="ask-email">Your email</label>
-      <input id="ask-email" type="email" name="entry.594883673" autocomplete="email" placeholder="Your email" required>
-      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" type="submit">Send me the guidebooks</button>
-    </form>
-    <p class="err" id="ask-err" role="alert" hidden></p>
-    <p class="fine" id="ask-fine">We will use your address only to send you the guidebooks.</p>
-    <p class="done" id="ask-done" role="status" hidden>Thank you. We will send both volumes to <span id="ask-addr"></span> in December.</p>
-  </section>
 
   <div class="books">
     <article class="book" aria-labelledby="v1">
@@ -190,6 +181,20 @@ a:hover{color:var(--accent)}
       </div>
     </article>
   </div>
+
+  <section class="ask" style="margin-top:28px" id="get" aria-labelledby="get-h">
+    <h2 id="get-h">Get both volumes by email</h2>
+    <p>Leave your email and we will send you both volumes.</p>
+    <form id="ask-form" action="https://docs.google.com/forms/d/e/1FAIpQLSd4CCYw-A91eJwpzbiBkQnT8qKPMSQHrxYzFGE8oQoLEQc9Ow/formResponse" method="post" novalidate>
+      <label for="ask-email">Your email</label>
+      <input id="ask-email" type="email" name="entry.594883673" autocomplete="email" placeholder="Your email" required>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Send me the guidebooks</button>
+    </form>
+    <p class="err" id="ask-err" role="alert" hidden></p>
+    <p class="fine" id="ask-fine">We will use your address only to send you the guidebooks.</p>
+    <p class="done" id="ask-done" role="status" hidden>Thank you. We will send both volumes to <span id="ask-addr"></span> in December.</p>
+  </section>
 
   <p class="lead" style="margin-top:24px">Questions, or using the guidebooks in your own project? Write to <a href="mailto:hello@parallelstories.org?subject=Guidebooks">hello@parallelstories.org</a>.</p>
 </main>
